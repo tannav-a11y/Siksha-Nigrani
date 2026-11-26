@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shiksha Nigrani (शिक्षा निगरानी) | Public School Accountability Platform</title>
+  <meta name="description" content="Independent, citizen-led public accountability initiative for government schools in Bihar, India. Every Issue. Every Authority. Every Action. Accountable.">
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 800: '#132D50', 900: '#0F294A', 950: '#0A1D35' },
+            civic: {
+              blue: '#2B6CB0',
+              green: '#2F855A',
+              amber: '#D69E2E',
+              red: '#C53030',
+              grey: '#718096',
+              bg: '#F8FAFC'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; }
+    .badge-verified { background-color: #DEF7EC; color: #03543F; border: 1px solid #BCF0DA; }
+    .badge-pending { background-color: #FEF08A; color: #713F12; border: 1px solid #FDE047; }
+    .badge-action { background-color: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .badge-overdue { background-color: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Nonpartisan Banner -->
+  <div class="bg-navy-950 text-slate-300 text-xs py-1.5 px-4 text-center border-b border-navy-800 flex items-center justify-center gap-2">
+    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span><strong>Shiksha Nigrani (शिक्षा निगरानी)</strong> — Independent, nonpartisan citizen accountability pilot in Patna, Bihar. Not a government agency.</span>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="bg-navy-900 text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+          <div class="w-10 h-10 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white font-bold text-xl tracking-tight shadow-sm">
+            SN
+          </div>
+          <div>
+            <div class="font-extrabold text-lg sm:text-xl tracking-tight leading-none text-white">Shiksha Nigrani</div>
+            <div class="text-[10px] text-slate-300 tracking-wider font-medium uppercase mt-0.5">शिक्षा निगरानी • Bihar</div>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center space-x-1 text-sm font-medium">
+          <button onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-md hover:bg-navy-800 text-slate-100 transition" data-view="home">Home</button>
+          <button onclick="navigateTo('schools')" class="nav-btn px-3 py-2 rounded-md hover:bg-navy-800 text-slate-300 hover:text-white transition" data-view="schools">Explore Schools</button>
+          <button onclick="navigateTo('report')" class="nav-btn px-3 py-2 rounded-md hover:bg-navy-800 text-slate-300 hover:text-white transition" data-view="report">Report Issue</button>
+          <button onclick="navigateTo('track')" class="nav-btn px-3 py-2 rounded-md hover:bg-navy-800 text-slate-300 hover:text-white transition" data-view="track">Track Issue</button>
+          <button onclick="navigateTo('accountability')" class="nav-btn px-3 py-2 rounded-md hover:bg-navy-800 text-slate-300 hover:text-white transition" data-view="accountability">Accountability</button>
+          <button onclick="navigateTo('representatives')" class="nav-btn px-3 py-2 rounded-md hover:bg-navy-800 text-slate-300 hover:text-white transition" data-view="representatives">Representatives</button>
+          <button onclick="navigateTo('polls')" class="nav-btn px-3 py-2 rounded-md hover:bg-navy-800 text-slate-300 hover:text-white transition" data-view="polls">Polls</button>
+          <button onclick="navigateTo('volunteer')" class="nav-btn px-3 py-2 rounded-md hover:bg-navy-800 text-slate-300 hover:text-white transition" data-view="volunteer">Volunteer</button>
+          <button onclick="navigateTo('finance')" class="nav-btn px-3 py-2 rounded-md hover:bg-navy-800 text-slate-300 hover:text-white transition" data-view="finance">Funding Ledger</button>
+          <button onclick="navigateTo('about')" class="nav-btn px-3 py-2 rounded-md hover:bg-navy-800 text-slate-300 hover:text-white transition" data-view="about">About</button>
+        </nav>
+
+        <!-- Auth & Admin Actions -->
+        <div class="hidden md:flex items-center gap-3">
+          <button onclick="navigateTo('admin')" class="px-3 py-1.5 text-xs font-semibold rounded bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin / Staff
+          </button>
+          <div id="authHeaderContainer">
+            <button onclick="openLoginModal()" class="px-4 py-1.5 text-xs font-semibold rounded bg-white text-navy-900 hover:bg-slate-100 transition shadow-sm">
+              Citizen Login
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <div class="xl:hidden flex items-center gap-2">
+          <button onclick="toggleMobileMenu()" class="p-2 rounded-md text-slate-300 hover:text-white hover:bg-navy-800">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="hidden xl:hidden bg-navy-950 border-t border-navy-800 px-4 pt-2 pb-6 space-y-1 text-sm font-medium">
+      <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-white">Home</button>
+      <button onclick="navigateTo('schools'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-slate-300">Explore Schools</button>
+      <button onclick="navigateTo('report'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-slate-300">Report an Issue</button>
+      <button onclick="navigateTo('track'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-slate-300">Track an Issue</button>
+      <button onclick="navigateTo('accountability'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-slate-300">Accountability Dashboard</button>
+      <button onclick="navigateTo('representatives'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-slate-300">Representatives</button>
+      <button onclick="navigateTo('polls'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-slate-300">Community Polls</button>
+      <button onclick="navigateTo('volunteer'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-slate-300">Jan Sahayak Programme</button>
+      <button onclick="navigateTo('finance'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-slate-300">Donations & Expenditure</button>
+      <button onclick="navigateTo('admin'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-slate-300">Admin Console</button>
+      <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded hover:bg-navy-800 text-slate-300">About Us</button>
+      <div class="pt-3 border-t border-navy-800">
+        <button onclick="openLoginModal(); toggleMobileMenu()" class="w-full py-2 px-3 rounded bg-white text-navy-900 font-semibold text-center">Citizen Sign In</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Banner Container -->
+  <div id="systemAlertContainer" class="max-w-7xl mx-auto px-4 pt-3"></div>
+
+  <!-- MAIN DYNAMIC CONTENT CONTAINER -->
+  <main id="appContainer" class="flex-grow">
+    <!-- Content views rendered dynamically via JavaScript -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 text-sm mt-16 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-white font-bold text-lg">
+            <span class="w-7 h-7 rounded bg-white/10 flex items-center justify-center text-sm border border-white/20">SN</span>
+            Shiksha Nigrani
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Independent, citizen-led public accountability initiative initially focused on government schools in Patna, Bihar.
+          </p>
+          <div class="text-xs text-slate-500 font-mono">
+            Mission: Every Issue. Every Authority. Every Action. Accountable.
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs tracking-wider uppercase mb-3">Core Modules</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="javascript:navigateTo('schools')" class="hover:text-white transition">Government School Directory</a></li>
+            <li><a href="javascript:navigateTo('report')" class="hover:text-white transition">Guided Issue Reporting</a></li>
+            <li><a href="javascript:navigateTo('track')" class="hover:text-white transition">Public Grievance Tracker</a></li>
+            <li><a href="javascript:navigateTo('accountability')" class="hover:text-white transition">Authority Accountability</a></li>
+            <li><a href="javascript:navigateTo('representatives')" class="hover:text-white transition">Elected Representatives</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs tracking-wider uppercase mb-3">Participation & Trust</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="javascript:navigateTo('volunteer')" class="hover:text-white transition">Jan Sahayak Programme (₹1,000 Stipend)</a></li>
+            <li><a href="javascript:navigateTo('finance')" class="hover:text-white transition">Advance Funding & Expenditure Ledger</a></li>
+            <li><a href="javascript:navigateTo('polls')" class="hover:text-white transition">Community Priority Polls</a></li>
+            <li><a href="javascript:navigateTo('about')" class="hover:text-white transition">Nonpartisan Code of Conduct</a></li>
+            <li><a href="javascript:navigateTo('about')" class="hover:text-white transition">Child Protection & Safeguarding</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs tracking-wider uppercase mb-3">Statutory Safeguards</h4>
+          <p class="text-xs text-slate-400 mb-2">
+            Compliant with the Digital Personal Data Protection Act, 2023. Reporter identities remain strictly sealed from public disclosure.
+          </p>
+          <div class="text-[11px] text-slate-500 bg-navy-900/80 p-2.5 rounded border border-navy-800">
+            <strong>Grievance Redressal Bridge:</strong> Follows up with competent offices under the Bihar Right to Public Grievance Redressal Act.
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-navy-900 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>&copy; 2026 Shiksha Nigrani Initiative. Built for public interest in Bihar, India.</div>
+        <div class="flex gap-4">
+          <a href="javascript:navigateTo('about')" class="hover:text-slate-300">Privacy Notice</a>
+          <a href="javascript:navigateTo('about')" class="hover:text-slate-300">Terms of Use</a>
+          <a href="/docs" target="_blank" class="hover:text-slate-300">FastAPI API Docs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login / Register Modal -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 relative border border-slate-200">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-5 text-center">
+        <div class="w-10 h-10 rounded-lg bg-navy-900 text-white font-bold flex items-center justify-center mx-auto mb-2 text-lg">SN</div>
+        <h3 id="modalAuthTitle" class="text-lg font-bold text-slate-900">Citizen Sign In</h3>
+        <p class="text-xs text-slate-500 mt-1">Access your submitted reports, tracking history, and verified status.</p>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="flex border-b border-slate-200 mb-4 text-sm font-semibold">
+        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="w-1/2 pb-2 text-navy-900 border-b-2 border-navy-900">Login</button>
+        <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="w-1/2 pb-2 text-slate-400 hover:text-slate-700">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number or Email</label>
+          <input type="text" id="loginIdentifier" required placeholder="e.g. 9876500001" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-900">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-900">
+        </div>
+        <div class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded border border-slate-100">
+          <strong>Demo Logins:</strong><br>
+          • Citizen: <code>9876500001</code> / <code>CitizenPass2026!</code><br>
+          • Admin/Staff: <code>9876543210</code> / <code>AdminPass2026!</code>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-navy-900 text-white font-semibold text-sm hover:bg-navy-800 transition shadow">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="space-y-3 hidden">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+          <input type="text" id="regFullName" required placeholder="e.g. Anand Kumar" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-900">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number (10 digits)</label>
+          <input type="tel" id="regPhone" required pattern="[0-9]{10}" placeholder="e.g. 9811223344" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-900">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Password (min 8 chars)</label>
+          <input type="password" id="regPassword" required minlength="8" placeholder="••••••••" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-900">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">District / Block</label>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="regDistrict" readonly value="Patna" class="px-3 py-2 text-xs bg-slate-100 border border-slate-300 rounded-lg">
+            <input type="text" id="regBlock" placeholder="e.g. Patna Sadar" class="px-3 py-2 text-xs border border-slate-300 rounded-lg">
+          </div>
+        </div>
+        <div class="flex items-start gap-2 pt-1">
+          <input type="checkbox" id="regConsent" required class="mt-0.5 rounded text-navy-900 focus:ring-navy-900">
+          <label for="regConsent" class="text-[11px] text-slate-600 leading-tight">
+            I confirm I am an adult (18+) and accept the <strong>Terms of Service</strong> & <strong>Privacy Policy</strong>.
+          </label>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-navy-900 text-white font-semibold text-sm hover:bg-navy-800 transition shadow">
+          Create Citizen Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Client Application Logic Script -->
+  <script src="/static/app.js"></script>
+</body>
+</html>

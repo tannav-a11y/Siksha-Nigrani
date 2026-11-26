@@ -1,0 +1,68 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: shiksha_nigrani_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shiksha_nigrani
+      POSTGRES_USER: sn_admin
+      POSTGRES_PASSWORD: sn_secure_production_password_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sn_admin -d shiksha_nigrani"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: shiksha_nigrani_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: shiksha_nigrani_backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg2://sn_admin:sn_secure_production_password_2026@db:5432/shiksha_nigrani
+      SECRET_KEY: production_jwt_secret_key_change_me_sn_2026
+      ENVIRONMENT: production
+      DEBUG: "False"
+      STORAGE_BACKEND: local
+      PRIVATE_STORAGE_DIR: /app/storage/private_evidence
+      PUBLIC_STORAGE_DIR: /app/storage/public_derivatives
+    ports:
+      - "8000:8000"
+    volumes:
+      - storage_private:/app/storage/private_evidence
+      - storage_public:/app/storage/public_derivatives
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: shiksha_nigrani_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  storage_private:
+  storage_public:
